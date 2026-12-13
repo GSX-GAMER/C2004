@@ -1,5 +1,7 @@
 # C2004 — YTM Legacy (Android)
 
+> **Original Project & Code Credit:** The core YTM Legacy Android codebase was created by **[Basket5125](https://github.com/Basket5125)** in the upstream repository **[Basket5125/ytmlegacy-android](https://github.com/Basket5125/ytmlegacy-android)**. Full credit for the original architecture, Holo UI, InnerTube client, local streaming proxy, MP4 repacker, and legacy TLS implementation goes to **Basket5125**. This repository builds on top of their work for experimentation and added features.
+
 A lightweight YouTube Music client for **Android 2.3 and newer** (built for legacy devices like the Sony Xperia M Dual C2004 as well as modern Android), styled after the Holo look of the Android 4 era. It needs no account and has no ads or tracking. Metadata comes directly from YouTube Music's InnerTube API (`WEB_REMIX`), and audio streams straight from YouTube's servers (`googlevideo`) with no middleman server.
 
 ## What's New
@@ -42,5 +44,6 @@ JAVA_HOME=<JDK 17> ./gradlew testDebugUnitTest assembleRelease
 
 If YouTube updates its web client version, you can override it under **Settings → Advanced → WEB_REMIX client version**.
 
-## Credits
-Based on [Basket5125/ytmlegacy-android](https://github.com/Basket5125/ytmlegacy-android), extended here for testing and new features.
+## Credits & Attribution
+- **Original Creator & Code Provider:** **[Basket5125](https://github.com/Basket5125)** — original repository: [https://github.com/Basket5125/ytmlegacy-android](https://github.com/Basket5125/ytmlegacy-android)
+- All credit for the original YTM Legacy Android client goes to **Basket5125**. This fork/repository extends their codebase with additional features (starting with the default YouTube Music-style Videos search section and audio-only video playback).
