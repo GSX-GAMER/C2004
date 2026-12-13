@@ -15,11 +15,15 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v3
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
-      - name: Upload APK
+        run: sdkmanager "platforms;android-33" "build-tools;33.0.2"
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+      - name: Build debug & release APKs
+        run: ./gradlew assembleDebug assembleRelease --stacktrace
+      - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: C2004-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: C2004-apks
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk

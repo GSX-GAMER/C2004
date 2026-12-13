@@ -1,26 +1,46 @@
-# C2004
+# C2004 — YTM Legacy (Android)
 
-Legacy-first Android music player for Sony Xperia M Dual C2004 / Android 4.1–4.3.
+A lightweight YouTube Music client for **Android 2.3 and newer** (built for legacy devices like the Sony Xperia M Dual C2004 as well as modern Android), styled after the Holo look of the Android 4 era. It needs no account and has no ads or tracking. Metadata comes directly from YouTube Music's InnerTube API (`WEB_REMIX`), and audio streams straight from YouTube's servers (`googlevideo`) with no middleman server.
 
-## Goals
-- API 16 minimum, with API 17 as the primary target.
-- Classic Android Views; no Compose or Material 3.
-- Local MediaStore library and lightweight search.
-- Background playback using MediaPlayer + MediaSessionCompat.
-- Audio focus, headset/media-button support and notification controls.
-- HTTPS compatibility through Conscrypt on legacy Android.
-- Optional Subsonic/OpenSubsonic backend for self-hosted streaming.
-- Resumable HTTP downloads to app-managed music storage.
-- ARMv7-only release configuration to keep the APK small.
+## What's New
+- **YouTube Music-style Videos section in Search:**
+  - Music videos are enabled in search results by default (still toggleable in **Settings → Content**).
+  - Unfiltered (**All**) searches group video results into a dedicated **Videos** section with a **More** shortcut (falling back to YouTube's video search when the unfiltered response omits videos).
+  - The **Videos** filter chip (`All | Songs | Videos | Albums | Artists | Playlists`) is visible directly in Search with full infinite-scroll pagination.
+- **Audio-only playback for videos:**
+  - Tapping any video result plays its audio-only stream (`itag 140`/`139`/`251` adaptive audio, or audio-only `MediaPlayer` playback with no video surface) right inside the standard Now Playing audio UI.
+- **Prebuilt test APK:** [`test 1.apk`](./test%201.apk) is included in the repository for quick testing on Android 5.0+ (for Android 2.3–4.4 builds with Conscrypt TLS and rasterized vector PNGs, use the Gradle build or GitHub Actions artifact).
 
-## Compatibility
-The app is deliberately conservative because the target device has a dual-core 1 GHz CPU, 1 GB RAM, Adreno 305 GPU and 4-inch 854x480 display. Avoid adding modern AndroidX/Media3/Compose dependencies unless their minimum SDK is explicitly verified.
+## Features
+- Tabs: **Home / Explore / Library / Settings**, with sideways swipe paging.
+- **Search** with suggestions, search history, filters (**All / Songs / Videos / Albums / Artists / Playlists**), and a dedicated **Videos** section.
+- Pages for albums, playlists (paged), artists, charts, moods, and genres.
+- **Now Playing** screen with cover art, seek bar, shuffle, repeat (all/one), queue reordering (drag handle), lyrics, sleep timer ("End on a whole song"), like, download, and landscape layout.
+- **Endless radio** that tracks queued tracks and automatically re-seeds when YouTube's continuation starts repeating.
+- **Background playback** with system notifications, lock-screen controls (`RemoteControlClient` on Android 4.0–4.4, `MediaSession` / `MediaStyle` on Android 5+), headset/Bluetooth controls, and a resizable 4×1 **home-screen widget**.
+- **Audio quality & offline support:** Low (AAC 48 kbps), Normal (AAC 128 kbps), High (Opus 160 kbps on Android 8+), separate mobile/download quality, LRU disk cache, offline downloads, and **CSV playlist import/export** (Spotify/Exportify, Google Takeout, or link/ID lists).
+- **Audio effects:** crossfade (1–12 s), equalizer, bass boost, virtualizer, loudness normalization, and >100% volume boost (Android 4.4+).
+- **Stand mode** (burn-in-safe dock fullscreen display) and on-device **listening statistics**.
+- **Themes & languages:** Dark, Light, OLED (true black), and Follow System (Android 10+); English, German, Spanish, French, Italian, Polish, Portuguese, and Ukrainian.
 
-## Build
-Use a current Android SDK/Gradle environment to build the APK, then test the resulting APK on an API 16–18 emulator and, most importantly, real C2004 hardware. The emulator cannot reproduce the device's memory and GPU constraints accurately.
+## How Audio Plays
+1. The app queries the InnerTube `player` endpoint (`VISIONOS` client with `visitorData`, falling back to `ANDROID` `itag 18`) for direct `googlevideo` audio URLs.
+2. Audio is fetched in HTTP `Range` chunks into the local cache (`AudioCache`) to avoid plain-`GET` throttling, and served to Android's `MediaPlayer` over a loopback HTTP server on `127.0.0.1` (`StreamProxy`).
+3. On Android 4.4+, `MediaPlayer` plays DASH fMP4 directly; on Android 2.3–4.3 (or devices where fMP4 fails), `Mp4Classic` repacks the container into a classic MP4 without re-encoding audio samples.
 
-## Remote backend
-The architecture keeps remote playback behind a backend layer. Subsonic/OpenSubsonic is the intended first-party-compatible backend. Unofficial third-party extraction sources should remain optional adapters rather than being coupled to the player core.
+## TLS on Old Android
+- Android 4.0–4.4: TLS 1.2 via Conscrypt (BoringSSL).
+- Android 2.3: system TLS (Conscrypt aborts natively on 2.3).
+- Android < 7.1: current root CAs bundled in `app/src/main/res/raw/extra_roots.pem` alongside the system store (certificate verification is never disabled).
 
-## Status
-The repository currently contains the core project, local library scanner, playback service, TLS/network stack, Subsonic client, and resumable download engine. Hardware validation and deeper queue/equalizer/settings UX remain device-test work rather than claims of compatibility made without testing.
+## Building
+```bash
+JAVA_HOME=<JDK 17> ./gradlew testDebugUnitTest assembleRelease
+```
+- Release APK output: `app/build/outputs/apk/release/app-release.apk` (signed with the local debug key unless `YTM_KEYSTORE` / `YTM_KEYSTORE_PASSWORD` is configured).
+- GitHub Actions automatically runs unit tests and builds both debug and release APKs on every push to `main`.
+
+If YouTube updates its web client version, you can override it under **Settings → Advanced → WEB_REMIX client version**.
+
+## Credits
+Based on [Basket5125/ytmlegacy-android](https://github.com/Basket5125/ytmlegacy-android), extended here for testing and new features.

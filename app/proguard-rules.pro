@@ -1,3 +1,7 @@
-# Keep Android entry points and media callbacks used through reflection/framework APIs.
--keep class com.gsxgamer.c2004.** extends android.app.Service { *; }
--keep class android.support.v4.media.** { *; }
+# Conscrypt: JNI and reflection.
+-keep class org.conscrypt.** { *; }
+-dontwarn org.conscrypt.**
+-dontwarn com.android.org.conscrypt.**
+-dontwarn org.apache.harmony.xnet.provider.jsse.**
+# Keep stack traces readable.
+-keepattributes SourceFile,LineNumberTable
