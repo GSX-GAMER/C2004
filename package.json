@@ -1,10 +1,10 @@
 {
-  "name": "@gamerxilitun10/ytm-legacy-c2004-apk",
+  "name": "@gsx-gamer/ytm-legacy-c2004-apk",
   "version": "1.0.0",
   "description": "Prebuilt YTM Legacy Android test APK for quick installation",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GSX-GAMER/C2004.git"
+    "url": "https://github.com/GSX-GAMER/C2004.git"
   },
   "homepage": "https://github.com/GSX-GAMER/C2004",
   "bugs": {
@@ -21,6 +21,7 @@
     "c2004"
   ],
   "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
     "access": "public"
   }
 }
