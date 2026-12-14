@@ -1,0 +1,23 @@
+{
+  "name": "ytm-legacy-c2004-apk",
+  "version": "1.0.0",
+  "description": "Prebuilt YTM Legacy Android test APK for quick installation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GSX-GAMER/C2004.git"
+  },
+  "homepage": "https://github.com/GSX-GAMER/C2004",
+  "bugs": {
+    "url": "https://github.com/GSX-GAMER/C2004/issues"
+  },
+  "files": [
+    "test 1.apk"
+  ],
+  "keywords": [
+    "android",
+    "apk",
+    "ytm-legacy",
+    "youtube-music",
+    "c2004"
+  ]
+}
